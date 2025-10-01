@@ -1,0 +1,29 @@
+{% extends 'base.html' %}
+{% block title %}Lista de contactos{% endblock %}
+{% block content %}
+
+<h2>Lista de contactos</h2>
+
+{% if message %}
+<div class="alert alert-info">{{ message }}</div>
+{% endif %}
+
+<ul class="list-group">
+    {% for contact in contacts %}
+    <li class="list-group-item d-flex justify-content-between align-items-center">
+        <span>
+            {{ contact.fullname }} - {{ contact.email }} - {{ contact.phone }}
+        </span>
+        <form action="{{ url_for('contacts.delete_contact', contact_id=contact.id) }}" method="POST" style="margin:0;">
+            <button type="submit" class="btn btn-danger btn-sm"
+                onclick="return confirm('¿Estás seguro de eliminar este contacto?');">
+                Eliminar
+            </button>
+        </form>
+    </li>
+    {% else %}
+    <li class="list-group-item">No hay contactos</li>
+    {% endfor %}
+</ul>
+
+{% endblock %}

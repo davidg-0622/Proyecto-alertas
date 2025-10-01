@@ -1,0 +1,117 @@
+{% extends 'base.html' %}
+
+{% block title %}Editar Servicio{% endblock %}
+
+{% block content %}
+<div class="container mt-5">
+    <div class="card shadow-lg">
+        <div class="card-header bg-warning text-dark">
+            <h4 class="mb-0">Editar Servicio</h4>
+        </div>
+        <div class="card-body">
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Código de Aplicación</label>
+                    <input type="text" class="form-control" name="codigo_de_aplicacion"
+                        value="{{ servicio.codigo_de_aplicacion }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Servicio</label>
+                    <input type="text" class="form-control" name="nombre_del_servicio"
+                        value="{{ servicio.nombre_del_servicio }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Horario de Promesa</label>
+                    <input type="text" class="form-control" name="horario_de_promesa"
+                        value="{{ servicio.horario_de_promesa or '' }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Elemento de Configuración</label>
+                    <input type="text" class="form-control" name="elemento_de_configuracion"
+                        value="{{ servicio.elemento_de_configuracion }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Grupo Helix</label>
+                    <input type="text" class="form-control" name="grupo_helix" value="{{ servicio.grupo_helix }}"
+                        required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre Grupo Stand By</label>
+                    <input type="text" class="form-control" name="nombre_grupo_stand_by"
+                        value="{{ servicio.nombre_grupo_stand_by or '' }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Nombre del Líder</label>
+                    <input type="text" class="form-control" name="nombre_del_lider"
+                        value="{{ servicio.nombre_del_lider }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Contacto del Líder</label>
+                    <input type="text" class="form-control" name="contacto_del_lider"
+                        value="{{ servicio.contacto_del_lider }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Ingeniero Confiabilidad SRE</label>
+                    <input type="text" class="form-control" name="ingeniero_confiabilidad_sre"
+                        value="{{ servicio.ingeniero_confiabilidad_sre or '' }}">
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Runbook (URL)</label>
+                    <input type="text" class="form-control" name="runbook" value="{{ servicio.runbook }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Carpeta Servicios Entregados</label>
+                    <input type="text" class="form-control" name="carpeta_servicios_entregados"
+                        value="{{ servicio.carpeta_servicios_entregados }}" required>
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Relación de Servicios</label>
+                    <input type="text" class="form-control" name="relacion_de_servicios"
+                        value="{{ servicio.relacion_de_servicios or '' }}">
+                </div>
+
+
+
+                <div class="mb-3">
+                    <label class="form-label">servicio especial</label>
+                    <input type="text" class="form-control" name="servicio_especial"
+                        value="{{ servicio.servicio_especial or '' }}">
+                </div>
+
+
+
+
+                <div class="mb-3">
+                    <label class="form-label">servicio_clave</label>
+                    <input type="text" class="form-control" name="servicio_clave"
+                        value="{{ servicio.servicio_clave or '' }}">
+                </div>
+
+
+
+
+                <div class="mb-3">
+                    <label class="form-label">Encargado cgm</label>
+                    <input type="text" class="form-control" name="encargado_cgm"
+                        value="{{ servicio.encargado_cgm  or '' }}">
+                </div>
+
+
+                <button type="submit" class="btn btn-success">Guardar Cambios</button>
+                <a href="{{ url_for('servicios.listar_servicios') }}" class="btn btn-secondary">Cancelar</a>
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}
